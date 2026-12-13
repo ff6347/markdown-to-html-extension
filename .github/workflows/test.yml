@@ -24,8 +24,8 @@ jobs:
           cache: 'npm'
       - name: Install Dependencies
         run: npm ci
-      - name: Build extension
-        run: npm run compile
+      - name: Package extension
+        run: npx --yes @vscode/vsce@4.1.1 package --out "$RUNNER_TEMP/markdown-to-html.vsix"
 
       # Install Xvfb and start it in the background
       - name: Start Xvfb
@@ -34,10 +34,14 @@ jobs:
           Xvfb :99 -screen 0 1024x768x16 &
 
       # Run tests, explicitly setting the DISPLAY variable
-      - name: Run tests
+      - name: Run tests on stable VS Code
         env:
           DISPLAY: :99.0 # Point to the Xvfb display
         run: npm test
+      - name: Run tests on VS Code 1.80.0
+        env:
+          DISPLAY: :99.0
+        run: npm exec -- vscode-test --code-version 1.80.0
   release:
     name: semantic-release
     needs: [build]
