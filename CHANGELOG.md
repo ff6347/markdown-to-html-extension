@@ -1,3 +1,11 @@
+## [1.2.2](https://github.com/ff6347/markdown-to-html-extension/compare/v1.2.1...v1.2.2) (2026-12-13)
+
+
+### Bug Fixes
+
+* **ci:** validate VS Code 1.80 compatibility ([c424388](https://github.com/ff6347/markdown-to-html-extension/commit/c424388ef8d709f97fd8de63977d75667ed6f4ba))
+* **deps:** update markdown-it to 14.3.3 ([1d5116e](https://github.com/ff6347/markdown-to-html-extension/commit/1d5116ee9c1a6d6371739c000c6d5cc2055fe212))
+
 ## [1.2.1](https://github.com/ff6347/markdown-to-html-extension/compare/v1.2.0...v1.2.1) (2025-04-15)
 
 
